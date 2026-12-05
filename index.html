@@ -50,6 +50,8 @@ a{color:inherit}
 .pr{border-top:1px solid var(--line);padding:16px 0 18px}
 .pr p{margin:6px 0 8px;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.pr .gh{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--ink)}
+.pr .gh a{text-underline-offset:3px}
 .chips span{font-size:13px;border:1px solid var(--line);border-radius:4px;padding:2px 8px;white-space:nowrap}
 .now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 40px;align-items:start}
 .now ul{margin:0;padding-left:20px}
@@ -155,14 +157,17 @@ blockquote footer{font-size:13px;color:var(--mute)}
 <script>
 {
 const P=[
- ["Rocket motor static-fire DAQ","Thrust and chamber pressure acquisition on a cRIO-9053 with a PC host: tare and load-cell scaling, ignition trigger, pre-trigger window, burn-end detection, total impulse and Isp, with a test for every module.",["cRIO-9053","LabVIEW RT","DAQmx","Network streams"]],
- ["Synchronous reluctance motor drive","Field-oriented position control in fixed point on the FPGA of a cRIO-9056, checked against a plant simulation, with fault handling and an encoder alignment tool for commissioning.",["cRIO-9056","LabVIEW FPGA","Fixed point","FOC"]],
- ["cRIO controller upgrade","New touchscreen monitoring tab, alarm limits and an automatic calibrate, launch and restart state machine added to a deployed three-loop RT and FPGA application without disturbing the running code.",["CompactRIO","RT + FPGA","Touch HMI"]],
- ["Pressure data logger, version 1.1","Production logger in LabVIEW 2017 extended with test information prompts, automatic screen snapshots, paged PDF test reports and USB export.",["LabVIEW 2017","PDF reports","Data logging"]],
- ["Semiconductor and precision measurement","Pulse I-V on a Keithley 4200A-SCS, 2450 and 2600 SMU sequences, and a 30-day soak log on a 2182A nanovoltmeter with no memory growth.",["Keithley","GPIB / VISA","RS-232"]],
+ ["Rocket motor static-fire DAQ","Thrust and chamber pressure acquisition on a cRIO-9053 with a PC host: tare and load-cell scaling, ignition trigger, pre-trigger window, burn-end detection, total impulse and Isp, with a test for every module.",["cRIO-9053","LabVIEW RT","DAQmx","Network streams"],[["Code","rocket-motor-static-fire-daq-labview"]]],
+ ["Synchronous reluctance motor drive","Field-oriented position control in fixed point on the FPGA of a cRIO-9056, checked against a plant simulation, with fault handling and an encoder alignment tool for commissioning.",["cRIO-9056","LabVIEW FPGA","Fixed point","FOC"],[["Code","synrm-foc-crio9056-labview"]]],
+ ["cRIO controller upgrade","New touchscreen monitoring tab, alarm limits and an automatic calibrate, launch and restart state machine added to a deployed three-loop RT and FPGA application without disturbing the running code.",["CompactRIO","RT + FPGA","Touch HMI"],[["Code","crio-blood-pump-controller-touchscreen-ui"]]],
+ ["Pressure data logger, version 1.1","Production logger in LabVIEW 2017 extended with test information prompts, automatic screen snapshots, paged PDF test reports and USB export.",["LabVIEW 2017","PDF reports","Data logging"],[["Code","pressure-datalogger-labview"]]],
+ ["Semiconductor and precision measurement","Pulse I-V on a Keithley 4200A-SCS, 2450 and 2600 SMU sequences, and a 30-day soak log on a 2182A nanovoltmeter with no memory growth.",["Keithley","GPIB / VISA","RS-232"],[["I-V sweeps","keithley-iv-sweep-labview"],["2182A logger","keithley-2182-control-labview"],["SR830 lock-in","pump-probe-lockin-monitor-labview"]]],
  ["CAN / J1939 test interface","Decodes ECU broadcast channels and sends commanded setpoints through an NI 9862 module on a cDAQ-9189 chassis.",["NI-XNET","J1939","cDAQ-9189"]],
  ["Motion and drives","igus dryve D1 axis control over Modbus TCP, Schneider and Delta VFD panels, and a NEMA 23 material test rig on a LabJack T7 with load-cell feedback.",["Modbus TCP/RTU","LabJack T7","Steppers"]],
- ["RF and acoustic signal chains","Rohde & Schwarz signal generator and analyser control over SCPI, and FSK message transmit and decode through a TiePie HS3.",["SCPI","R&S","TiePie HS3","DSP"]]
+ ["RF and acoustic signal chains","Rohde & Schwarz signal generator and analyser control over SCPI, and FSK message transmit and decode through a TiePie HS3.",["SCPI","R&S","TiePie HS3","DSP"],[["TiePie FSK","LabVIEW-TiePie-HS3-FSK-Message-Transmission-and-Decoding"],["Receiver GUI","rf-spectrum-receiver-gui-labview"]]],
+ ["33/11 kV substation SCADA","Operator HMI with login roles, breaker and transformer fan control from a live single-line diagram, three-phase simulation, alarms and trends, built on event structures and functional globals.",["Event-driven","FGVs","SCADA HMI"],[["Code","substation-33-11kv-monitoring-labview"]]],
+ ["Pipeline monitoring system","Nine parallel loops over notifiers: PID flow stations, FFT vibration analysis, leak and pressure alarms, operator login and HTML and CSV reports.",["Producer-consumer","PID","FFT"],[["Code","pipeline-monitoring-system-labview"]]],
+ ["Fan efficiency test bench","Drives a fan under throttle, linear and quadratic U/f control and plots efficiency against volume flow from a ZES LMG450 power analyser, with a live rig schematic.",["ZES LMG450","VISA","Test bench"],[["Code","fan-efficiency-test-bench-labview"]]]
 ];
 const K=[
  ["NI platforms","CompactRIO 9048, 9053 and 9056, cDAQ, PXI and PXIe, USB-62xx and 64xx DAQ, USRP"],
@@ -176,7 +181,7 @@ const R=[
  ["He figured out all needed functions with minimum guidance. He has very high level experience with LabVIEW and power grid system.","Client in the United Kingdom, August 2026"]
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById('proj').innerHTML=P.map(([t,d,c])=>`<div class="pr"><h3>${e(t)}</h3><p>${e(d)}</p><div class="chips">${c.map(x=>`<span>${e(x)}</span>`).join('')}</div></div>`).join('');
+document.getElementById('proj').innerHTML=P.map(([t,d,c,g=[]])=>`<div class="pr"><h3>${e(t)}</h3><p>${e(d)}</p><div class="chips">${c.map(x=>`<span>${e(x)}</span>`).join('')}</div>${g.length?`<p class="gh">${g.map(([l,r])=>`<a href="https://github.com/saadkhann11/${e(r)}">${e(l)} on GitHub</a>`).join(' · ')}</p>`:''}</div>`).join('');
 document.getElementById('kit').innerHTML=K.map(([t,d])=>`<div><h3>${e(t)}</h3><p>${e(d)}</p></div>`).join('');
 document.getElementById('revs').innerHTML=R.map(([q,w])=>`<blockquote><p>“${e(q)}”</p><footer>${e(w)}</footer></blockquote>`).join('');
 }
