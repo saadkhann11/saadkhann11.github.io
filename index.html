@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saad Khan LabVIEW Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a freelance engineer's portfolio shown to hiring managers and integrators
+   IDEA an NI instrument / LabVIEW front panel: steel panel, readouts, status LEDs
+   PICTURE real front panels he built, framed as a bank of monitors under the title
+   COLOUR steel panel, black ink, white, alarm red for live status only
+   TYPE Inter Tight 700 + Inter
+   LAYOUT title and readouts across the top, monitor bank full width beneath; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#eef1f3,#1f2327);--ink:light-dark(#0d0f11,#eef1f3);--mute:light-dark(#4a535b,#a3acb4);--line:light-dark(#b6bfc7,#343a40);--red:#e8251a;--black:#0d0f11}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px;text-wrap:balance}
+h3{font-size:18px;line-height:1.25}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 40px;align-items:end}
+.role{font-size:19px;margin:12px 0 0;color:var(--mute);max-width:36em}
+.led{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-bottom:14px}
+.led i{width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 25%,transparent)}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.read{background:var(--black);color:#eef1f3;border-radius:6px;padding:12px 14px}
+.read b{display:block;font:700 clamp(26px,3vw,34px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.read span{font-size:13px;color:#a3acb4}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bank{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:30px}
+.side{display:grid;gap:14px}
+.mon{margin:0;background:var(--black);border-radius:8px;padding:8px 8px 0;box-shadow:0 2px 0 var(--line)}
+.mon img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:3px;max-width:100%}
+.mon.big img{aspect-ratio:1237/900}
+.mon.sm img{aspect-ratio:16/8.4}
+.mon figcaption{color:#c9d0d6;font-size:13px;padding:7px 4px 9px}
+.panel{background:var(--panel)}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.pr{border-top:1px solid var(--line);padding:16px 0 18px}
+.pr p{margin:6px 0 8px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:4px;padding:2px 8px;white-space:nowrap}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 40px;align-items:start}
+.now ul{margin:0;padding-left:20px}
+.now li{margin-bottom:8px}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:22px}
+.kit h3{margin-bottom:6px}
+.kit p{margin:0;color:var(--mute)}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+blockquote{margin:0;background:var(--panel);border-radius:6px;padding:18px 18px 14px;border:1px solid var(--line)}
+blockquote p{margin:0 0 10px}
+blockquote footer{font-size:13px;color:var(--mute)}
+.contact{background:var(--black);color:#eef1f3}
+.contact .btn{border-color:#eef1f3}
+.contact .btn.p{background:#eef1f3;color:var(--black)}
+.contact p{color:#a3acb4;max-width:40em}
+.mail{font-weight:600;color:#eef1f3}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.top,.now{grid-template-columns:minmax(0,1fr)}.revs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.bank{grid-template-columns:minmax(0,1fr)}.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <div class="led"><i></i>Available for remote LabVIEW work</div>
+    <h1>Saad Khan, Certified LabVIEW Developer</h1>
+    <p class="role">I build test, measurement and control software on NI CompactRIO, cDAQ, PXI and bench instruments, from the first requirement to a system that runs reliably in the lab or on the line.</p>
+    <div class="cta">
+     <a class="btn p" href="#contact">Get in touch</a>
+     <a class="btn" href="https://www.fiverr.com/s/7jXLWe1">73 reviews on Fiverr</a>
+     <a class="btn" href="https://www.linkedin.com/in/saad-k-047750244">LinkedIn</a>
+    </div>
+   </div>
+   <div class="reads">
+    <div class="read"><b>4.9/5</b><span>from 73 client reviews</span></div>
+    <div class="read"><b>100+</b><span>remote projects delivered</span></div>
+    <div class="read"><b>CLD</b><span>NI certification</span></div>
+    <div class="read"><b>UTC+5</b><span>overlap with EU and US hours</span></div>
+   </div>
+  </div>
+  <div class="bank">
+   <figure class="mon big"><img src="img/hydro.jpg" alt="Hydro power plant monitoring and control HMI built in LabVIEW with process overview, trends and alarm history"><figcaption>Hydro plant monitoring and control HMI: process overview, live trends, alarm history</figcaption></figure>
+   <div class="side">
+    <figure class="mon sm"><img src="img/bms.jpg" alt="LabVIEW battery test panel controlling an ITECH IT-M3900C supply with state of charge display"><figcaption>Battery test bench driving an ITECH IT-M3900C over serial</figcaption></figure>
+    <figure class="mon sm"><img src="img/greenhouse.jpg" alt="Greenhouse control front panel with soil moisture, temperature, humidity and lighting state machines"><figcaption>Greenhouse controller with parallel state machines</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band panel">
+ <div class="wrap">
+  <h2>Selected systems</h2>
+  <div class="proj" id="proj"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap now">
+  <div>
+   <h2>Taking over code that has to keep running</h2>
+   <p>Since September 2026 I have been the contract LabVIEW developer for Phoenix Dyno Tech in the US, maintaining LightSpeed, their engine dynamometer control and data acquisition application used by OEM test labs.</p>
+  </div>
+  <ul>
+   <li>Rebuilt the inherited project's dependency set (OpenG, motion and drive libraries, instrument drivers) so it builds cleanly on new machines.</li>
+   <li>Traced wrong readings on proprietary J1939 channels to a scaling flaw, reproduced each one from the engine maker's DBC, and moved every channel to resolution and offset scaling.</li>
+   <li>Reworked CAN start-up and reconnection so the software waits for the ECU and retries quietly, logging bus errors instead of stopping the operator with popups.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band panel">
+ <div class="wrap">
+  <h2>Hardware and protocols I work with daily</h2>
+  <div class="kit" id="kit"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>What clients say</h2>
+  <div class="revs" id="revs"></div>
+  <p class="note">Quoted from public reviews on my Fiverr profile.</p>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <h2>Have a test system to build, fix or finish?</h2>
+  <p>Send a short description of the hardware, the LabVIEW version and what the system needs to do. I usually reply within a few hours, and I can start with a small paid task so you can judge the work first.</p>
+  <p class="mail">saadjad007@gmail.com  ·  +92 317 5539570</p>
+  <div class="cta">
+   <a class="btn p" href="mailto:saadjad007@gmail.com">Email me</a>
+   <a class="btn" href="https://www.linkedin.com/in/saad-k-047750244">LinkedIn</a>
+   <a class="btn" href="https://www.fiverr.com/s/7jXLWe1">Fiverr</a>
+   <a class="btn" href="https://github.com/saadkhann11">GitHub</a>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const P=[
+ ["Rocket motor static-fire DAQ","Thrust and chamber pressure acquisition on a cRIO-9053 with a PC host: tare and load-cell scaling, ignition trigger, pre-trigger window, burn-end detection, total impulse and Isp, with a test for every module.",["cRIO-9053","LabVIEW RT","DAQmx","Network streams"]],
+ ["Synchronous reluctance motor drive","Field-oriented position control in fixed point on the FPGA of a cRIO-9056, checked against a plant simulation, with fault handling and an encoder alignment tool for commissioning.",["cRIO-9056","LabVIEW FPGA","Fixed point","FOC"]],
+ ["cRIO controller upgrade","New touchscreen monitoring tab, alarm limits and an automatic calibrate, launch and restart state machine added to a deployed three-loop RT and FPGA application without disturbing the running code.",["CompactRIO","RT + FPGA","Touch HMI"]],
+ ["Pressure data logger, version 1.1","Production logger in LabVIEW 2017 extended with test information prompts, automatic screen snapshots, paged PDF test reports and USB export.",["LabVIEW 2017","PDF reports","Data logging"]],
+ ["Semiconductor and precision measurement","Pulse I-V on a Keithley 4200A-SCS, 2450 and 2600 SMU sequences, and a 30-day soak log on a 2182A nanovoltmeter with no memory growth.",["Keithley","GPIB / VISA","RS-232"]],
+ ["CAN / J1939 test interface","Decodes ECU broadcast channels and sends commanded setpoints through an NI 9862 module on a cDAQ-9189 chassis.",["NI-XNET","J1939","cDAQ-9189"]],
+ ["Motion and drives","igus dryve D1 axis control over Modbus TCP, Schneider and Delta VFD panels, and a NEMA 23 material test rig on a LabJack T7 with load-cell feedback.",["Modbus TCP/RTU","LabJack T7","Steppers"]],
+ ["RF and acoustic signal chains","Rohde & Schwarz signal generator and analyser control over SCPI, and FSK message transmit and decode through a TiePie HS3.",["SCPI","R&S","TiePie HS3","DSP"]]
+];
+const K=[
+ ["NI platforms","CompactRIO 9048, 9053 and 9056, cDAQ, PXI and PXIe, USB-62xx and 64xx DAQ, USRP"],
+ ["LabVIEW","Real-Time, FPGA, DAQmx, VISA, NI-XNET, QMH and producer-consumer, LVOOP, builds and installers, migration between versions"],
+ ["Instruments","Keithley, Rohde & Schwarz, Tektronix, ITECH, TiePie, LabJack, programmable supplies, scopes and DMMs"],
+ ["Buses","CAN and J1939, Modbus TCP and RTU, GPIB, RS-232 and RS-485, TCP/IP, UART, SPI, I2C"]
+];
+const R=[
+ ["He delivered a high-quality engineering project ahead of schedule and exceeded my expectations throughout the process.","Client in the United States, October 2026"],
+ ["Third time I have ordered from him... when he does not grasp it immediately, he is attentive, asks and cares about getting it right.","Repeat client in Norway, May 2026"],
+ ["He figured out all needed functions with minimum guidance. He has very high level experience with LabVIEW and power grid system.","Client in the United Kingdom, August 2026"]
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('proj').innerHTML=P.map(([t,d,c])=>`<div class="pr"><h3>${e(t)}</h3><p>${e(d)}</p><div class="chips">${c.map(x=>`<span>${e(x)}</span>`).join('')}</div></div>`).join('');
+document.getElementById('kit').innerHTML=K.map(([t,d])=>`<div><h3>${e(t)}</h3><p>${e(d)}</p></div>`).join('');
+document.getElementById('revs').innerHTML=R.map(([q,w])=>`<blockquote><p>“${e(q)}”</p><footer>${e(w)}</footer></blockquote>`).join('');
+}
+</script>
+</body>
+</html>
